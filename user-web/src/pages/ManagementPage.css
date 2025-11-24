@@ -1,0 +1,318 @@
+/* --- 通用管理页面布局 --- */
+.management-page {
+  width: 100%;
+}
+
+.page-title {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* --- 工具栏 (搜索框/按钮) --- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.search-input {
+  width: 300px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.create-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  background-color: #28a745; /* 绿色 */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.create-button:hover {
+  background-color: #218838;
+}
+
+/* --- 表格容器 --- */
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* 允许表格在小屏幕上水平滚动 */
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse; /* 合并边框 */
+}
+
+table th,
+table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+/* 表头 */
+table th {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  background-color: #f9f9f9;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 表格内容 */
+table td {
+  font-size: 1rem;
+  color: #333;
+}
+
+/* 表格行悬停效果 */
+table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* 状态标签 */
+.status-active {
+  color: #28a745;
+  font-weight: 500;
+}
+.status-inactive {
+  color: #dc3545;
+  font-weight: 500;
+}
+/* (新) Beta 状态标签样式 */
+.status-beta {
+  color: #007bff;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+
+/* 操作按钮 */
+.action-button {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+.action-button:hover {
+  background-color: #0056b3;
+}
+.action-button-danger {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  color: #fff;
+  background-color: #dc3545; /* 红色 */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.action-button-danger:hover {
+  background-color: #c82333;
+}
+
+
+/* --- 提示信息 (加载/无数据) --- */
+.loading-text,
+.no-data-text,
+.error-message {
+  padding: 2rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #777;
+}
+
+.error-message {
+  color: #dc3545;
+  background-color: #fbeae9;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+/* --- 分页容器 --- */
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.pagination-container button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination-container button:hover {
+  background-color: #0056b3;
+}
+
+.pagination-container button:disabled {
+  background-color: #c0c0c0;
+  cursor: not-allowed;
+}
+
+
+/* --- 模态框 (Modal) 样式 --- */
+
+/* 1. 遮罩层 (背景) */
+.modal-overlay {
+  position: fixed; /* 固定定位, 覆盖整个视口 */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* 半透明黑色 */
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  justify-content: center; /* 水平居中 */
+  z-index: 1000; /* 确保在最上层 */
+}
+
+/* 2. 模态框内容区 */
+.modal-content {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 500px; /* 最大宽度 */
+  z-index: 1001;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+/* 3. 模态框内部表单 */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* (复用 LoginPage.css 的 .form-group 样式) */
+.modal-form .form-group {
+  margin-bottom: 1rem;
+}
+.modal-form .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #555;
+}
+.modal-form .form-group input,
+.modal-form .form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; /* 确保 padding 不会撑开宽度 */
+}
+
+/* (新) 复选框的表单组样式 */
+.form-group-checkbox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem; /* 间距 */
+}
+.form-group-checkbox input[type="checkbox"] {
+  width: auto; /* 恢复复选框的默认宽度 */
+  margin: 0;
+}
+.form-group-checkbox label {
+  margin: 0;
+  font-weight: 500;
+  color: #555;
+}
+
+
+/* 4. 模态框错误提示 */
+.modal-error {
+  color: #d93025;
+  background-color: #fbeae9;
+  border: 1px solid #d93025;
+  border-radius: 4px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* 5. 模态框操作按钮 (取消/确认) */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end; /* 按钮靠右 */
+  gap: 0.75rem; /* 按钮间距 */
+  margin-top: 1.5rem;
+}
+
+.modal-actions button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* 确认按钮 (蓝色) */
+.modal-button-submit {
+  background-color: #007bff;
+  color: white;
+}
+.modal-button-submit:hover {
+  background-color: #0056b3;
+}
+.modal-button-submit:disabled {
+  background-color: #c0c0c0;
+}
+
+/* 取消按钮 (灰色) */
+.modal-button-cancel {
+  background-color: #f1f1f1;
+  color: #333;
+  border: 1px solid #ccc;
+}
+.modal-button-cancel:hover {
+  background-color: #e0e0e0;
+}
+.modal-button-cancel:disabled {
+  background-color: #f1f1f1;
+  opacity: 0.7;
+}
